@@ -1,0 +1,23 @@
+schema_version: "1.0"
+name: lab-reportes
+version: 1.0.0
+publisher: agromeda
+display_name: { es: Reportes de laboratorio, en: Lab reports }
+description:
+  es: Hub central de todos los análisis de laboratorio (suelo, agua, savia, foliar, microbiología) por parcela.
+  en: Central hub of all lab analyses (soil, water, sap, foliar, microbiology) per parcel.
+license: Proprietary
+repository_url: https://github.com/Agromeda/extensions-official-lab-reportes
+categories: [reporting, integration]
+applies_to:
+  systems: ["*"]
+min_app_version: "2.0.0"
+target_size_kb_max: 1024
+permissions: [read:active_parcel, read:milpa_history, write:activity_log, device:camera, ai_chat:context, storage:local]
+pricing: { model: free }
+contributes:
+  sidebar_entries:
+    - { id: lab_main, label: { es: Lab, en: Lab }, icon: biotech, route: /lab-reportes, order: 75 }
+  screens:
+    - { id: lab_dashboard, route: /lab-reportes, runtime: declarative, entry: ui/dashboard.yaml }
+    - { id: lab_compare, route: /lab-reportes/comparar/:parcelId, runtime: declarative, entry: ui/compare.yaml }
